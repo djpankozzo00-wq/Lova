@@ -1,0 +1,52 @@
+import { useState } from "react";
+import StatusBadge from "@/components/StatusBadge";
+import ConsolePanel from "@/components/ConsolePanel";
+import StepCards from "@/components/StepCards";
+import TransactionPanel from "@/components/TransactionPanel";
+import AdminPanel from "@/components/AdminPanel";
+
+const Index = () => {
+  const [provisioningTrigger, setProvisioningTrigger] = useState(0);
+
+  const handlePixGenerated = () => {
+    setProvisioningTrigger((prev) => prev + 1);
+  };
+
+  return (
+    <div className="min-h-screen bg-background grid-bg">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-10 items-start">
+          {/* Left Column */}
+          <div className="lg:col-span-3 space-y-8">
+            <StatusBadge />
+
+            <div className="space-y-5 animate-fade-up stagger-2">
+              <h1 className="text-4xl lg:text-[46px] font-bold text-foreground leading-[1.15] tracking-tight">
+                Capacidade computacional.
+                <br />
+                Alocação Instantânea.
+              </h1>
+              <p className="text-[15px] leading-relaxed max-w-xl" style={{ color: "hsl(215, 16%, 47%)" }}>
+                Motor de provisionamento de créditos para Lovable AI. Transações via Pix são processadas em tempo real via Webhook seguro. Os créditos são provisionados e enviados instantaneamente para conta de destino Lovable através da API interna da Credit Labs.
+              </p>
+            </div>
+
+            <ConsolePanel provisioningTrigger={provisioningTrigger} />
+
+            <StepCards />
+          </div>
+
+          {/* Right Column */}
+          <div className="lg:col-span-2">
+            <div className="lg:sticky lg:top-8">
+              <TransactionPanel onPixGenerated={handlePixGenerated} />
+            </div>
+          </div>
+        </div>
+      </div>
+      <AdminPanel />
+    </div>
+  );
+};
+
+export default Index;
